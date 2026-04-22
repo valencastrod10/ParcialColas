@@ -15,31 +15,36 @@ public class Banco {
     public int getId() {
         return id;
     }
-    public void setId(int id) {
+    public Banco setId(int id) {
         this.id = id;
+        return this;
     }
     public String getNombre() {
         return nombre;
     }
-    public void setNombre(String nombre) {
+    public Banco setNombre(String nombre) {
         this.nombre = nombre;
+        return this;
     }
     public String getTipoServicio() {
         return tipoServicio;
     }
-    public void setTipoServicio(String tipoServicio) {
+    public Banco setTipoServicio(String tipoServicio) {
         this.tipoServicio = tipoServicio;
+        return this;
     }
     public String getHoraLlegada() {
         return horaLlegada;
     }
-    public void setHoraLlegada(String horaLlegada) {
+    public Banco setHoraLlegada(String horaLlegada) {
         this.horaLlegada = horaLlegada;
+        return this;
     }
     public boolean isAtendido() {
         return atendido;
     }
-    public void setAtendido(boolean atendido) {
+    public Banco setAtendido(boolean atendido) {
         this.atendido = atendido;
+        return this;
     }
 }
