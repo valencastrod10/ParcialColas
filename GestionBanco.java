@@ -13,8 +13,9 @@ public class GestionBanco {
             System.out.println("1. Registrar llegada");
             System.out.println("2. Atender turno");
             System.out.println("3. Ver quién sigue");
-            System.out.println("4. Mostrar fila");
-            System.out.println("5. Salir");
+            System.out.println("4. Ver cola actual ");
+            System.out.println("5. Mostrar reporte de turnos ");
+            System.out.println("6. Salir");
             System.out.print("Opción: ");
             opcion = entrada.nextInt();
             entrada.nextLine();
@@ -39,18 +40,30 @@ public class GestionBanco {
                 case 3:
                     Banco sig = control.verSiguiente();
                     if (sig != null) {
-                        System.out.println("En espera: " + sig.getNombre());
+                        System.out.println("Siguiente en turno: " + sig.getNombre());
+                    } else {
+                        System.out.println("Nadie en fila.");
                     }
                     break;
 
-                case 4:
-                    System.out.println("\n ESTADO DE LA FILA ");
+                case 4: // 
+                    System.out.println("\n FILA DE ESPERA ACTUAL ");
+                    if (control.getFrente() == control.getUltimo()) System.out.println("No hay nadie.");
                     for (int i = control.getFrente(); i < control.getUltimo(); i++) {
                         System.out.println("Turno #" + control.getCola()[i].getId() + " - " + control.getCola()[i].getNombre());
                     }
                     break;
+
+                case 5: 
+                    System.out.println("\n REPORTE GENERAL DE TURNOS ");
+                    for (int i = 0; i < control.getUltimo(); i++) {
+                        Banco b = control.getCola()[i];
+                        String estado = b.isAtendido() ? "[ATENDIDO]" : "[PENDIENTE]";
+                        System.out.println(estado + " Turno #" + b.getId() + " - " + b.getNombre());
+                    }
+                    break;
             }
-        } while (opcion != 5);
+        } while (opcion != 6);
         entrada.close();
     }
 }
