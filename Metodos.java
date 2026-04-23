@@ -44,7 +44,7 @@ public class Metodos {
 
    
     public Metodos mostrarReporte() {
-        System.out.println("\n--- REPORTE GENERAL DE TURNOS ---");
+        System.out.println("\n REPORTE GENERAL DE TURNOS ");
         
         for (int i = 0; i < ultimo; i++) {
             Banco b = cola[i];

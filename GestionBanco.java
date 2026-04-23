@@ -46,7 +46,7 @@ public class GestionBanco {
                     }
                     break;
 
-                case 4: // 
+                case 4: 
                     System.out.println("\n FILA DE ESPERA ACTUAL ");
                     if (control.getFrente() == control.getUltimo()) System.out.println("No hay nadie.");
                     for (int i = control.getFrente(); i < control.getUltimo(); i++) {
